@@ -1,0 +1,956 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;900&display=swap");
+
+/*base*/
+* {
+    box-sizing: border-box;/*el padding y el border se ajustan automáticamente dentro del ancho y alto que declaraste*/
+    padding: 0;
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 3.5rem 0 0 0;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.938rem;
+    background: linear-gradient(90deg, #183da4 0%, #08174a 50%);
+    color: #fff;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: #fff;
+    font-weight: 600;/*grosor de letra*/
+}
+
+ul {
+    list-style: none;/*listas sin estilo*/
+}
+
+a {
+    text-decoration: none;/*texto sin decoración*/
+}
+
+img {
+    max-width: 100%;/*maximo de ancho*/
+    height: auto;/*altura automatica*/
+}
+
+button,
+input {
+    border: none;/*sin borde*/
+    outline: none;/*sin contorno similar aun borde*/
+}
+
+button {
+    cursor: pointer;/*tipo de cursor*/
+    font-family: "Poppins", sans-serif;
+    font-size: 0.938rem;/*tamaño de letra*/
+}
+
+/*reutilisabes*/
+.section {
+    padding: 4.5rem 0 2rem;/*relleno*/
+}
+
+.sectiontitle {
+    font-size: 2.25rem !important;/*tamaño de fuente*/
+    margin-bottom: 2rem;/*margen superior empuja hacia abajo*/
+    text-align: center;/*alineacion de texto al centro*/
+}
+
+.container {
+    max-width: 968px;/*maximo de ancho*/
+    margin-left: 1.5rem;/*margen izquierdo */
+    margin-right: 1.5rem;/*margen derecho*/  
+} 
+
+.grid {
+    display: grid;/*Convierte ese elemento en un contenedor de cuadrícula  Esto permite organizar los elementos hijos en filas y columnas de forma ordenada y flexible.*/
+}
+
+.main {
+    overflow: hidden;/*Si el contenido es más grande que el área visible del .main,la parte sobrante no se mostrará. El usuario no podrá hacer scroll para ver el contenido oculto.*/
+}
+
+/*header*/
+
+.header {
+    width: 100%;/*ancho*/
+    background: linear-gradient(90deg, #183da4 0%, #08174a 50%);
+    position: fixed;/*posición: fija;El elemento se fija en la pantalla,
+        independientemente de cuánto hagas scroll. No se mueve con el resto del contenido. Es útil para menús,barras de navegación,boton flotantes,etc.*/
+    top: 0;/*arriba Coloca el borde superior del elemento a 0 píxeles del borde superior de la ventana. En otras palabras,pegado a la parte superior de la pantalla.*/
+    left: 0;/*Coloca el borde izquierdo del elemento a 0 píxeles del borde izquierdo de la ventana. El elemento queda pegado a la esquina superior izquierda de la pantalla.*/
+    z-index: 100;/*Determina quién se muestra encima de quién. Elementos con z-index menor que 100 quedarán debajo del header. Esto asegura que la barra de navegación siempre esté visible sobre el resto del contenido.*/
+}
+
+.nav {
+    height: 3.5rem;/*altura*/
+    display: flex;/*mostrar Define el modelo de caja (box model) que se usará para el elemento y sus hijos.
+    Convierte el contenedor en un contenedor flexible,lo que permite organizar sus elementos hijos en fila o columna de manera flexible y dinámica.*/
+    justify-content: space-between;/*justificar contenido: espacio entre
+    Distribuye los elementos hijos a lo largo del eje principal (por defecto horizontal) de manera que: El primer elemento quede pegado al inicio del contenedor. El último elemento quede pegado al final del contenedor. Los elementos intermedios tengan espacio uniforme entre ellos.*/
+    align-items: center;/*alinear elementos al centro Alinea los elementos hijos a lo largo del eje transversal (por defecto vertical) al centro del contenedor.*/
+}
+
+.navL {
+    display: flex;
+    /* Propiedad display (mostrar) con valor flex (flexible): 
+       Convierte el contenedor en flexbox para organizar sus hijos en fila. */
+
+    align-items: center;
+    /* Propiedad align-items (alinear elementos) con valor center (centrar): 
+       Centra los elementos verticalmente dentro del contenedor flex. */
+
+    column-gap: 0.5rem;
+    /* Propiedad column-gap (espacio entre columnas) con valor 0.5rem (~8px): 
+       Crea separación uniforme entre elementos hijos sin usar margin. */
+
+    font-weight: 500;
+    /* Propiedad font-weight (peso de la fuente) con valor 500 (semi-negrita): 
+       Hace el texto un poco más grueso para mejor visibilidad. */
+}
+.navL-img {
+    width: 1.25rem;
+}
+
+.navLink,
+.navL,
+.navToggle,
+.navclose {
+    color: #fff;
+}
+
+.navToggle {
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+@media (max-width: 767px) {
+.navM {
+        position: fixed;
+        /*position (posición) fixed (fijo). Fija el elemento respecto a la ventana del navegador. */
+
+        width: 100%;
+        /*  width (ancho). Valor: 100% (cien por ciento). Ocupa todo el ancho disponible. */
+
+        background: #000c32;
+        /* Propiedad: background (fondo). Valor: #000c32 (hexadecimal — azul muy oscuro). Define el color de fondo. */
+
+        top: -150%;
+        /* Propiedad: top (arriba). Valor: -150% (negativo — fuera hacia arriba). Coloca el elemento fuera de la vista hacia arriba. */
+
+        left: 0;
+        /* Propiedad: left (izquierda). Valor: 0 (cero). Alinea el elemento al borde izquierdo. */
+
+        padding: 3.5rem 0;
+        /* Propiedad: padding (relleno / espaciado interno). Valor: 3.5rem 0 (3.5rem arriba/abajo y 0 izquierda/derecha). Añade espacio interno vertical. */
+
+        transition: 0.4s;
+        /* Propiedad: transition (transición). Valor: 0.4s (0,4 segundos). Suaviza los cambios de propiedades con una animación. */
+
+        z-index: 100;
+        /* Propiedad: z-index (índice Z / orden de apilamiento). Valor: 100. Coloca el elemento por encima de otros con menor z-index. */
+
+        border-radius: 0 0 1.5rem 1.5rem;
+        /* Propiedad: border-radius (radio de borde). Valor: 0 0 1.5rem 1.5rem. Redondea solo las esquinas inferiores con 1.5rem. */
+    }
+}
+
+.navclose {
+    font-size: 1.8rem;/*tamaño de fuente*/
+    position: absolute;/*posición absoluta*/
+    top: 0.5rem;/*arriba*/
+    right: 0.7rem;/*derecha*/
+    cursor: pointer;
+}
+
+.navList {
+    display: flex;
+    /* flexible: convierte el contenedor en flexible para organizar hijos */
+    flex-direction: column;
+    /* dirección flexible, columna: coloca los elementos verticalmente */
+    align-items: center;
+    /* centrar: alinea los elementos horizontalmente al centro */
+    row-gap: 1.5rem;
+    /* espacio entre filas: crea separación vertical uniforme de 1.5rem */
+}
+.navLink {
+    text-transform: uppercase;
+    /* transformar texto, mayúsculas: convierte todo el texto a letras mayúsculas */
+    font-weight: 900;
+    /* peso de la fuente, 900: aplica negrita extra para destacar el texto */
+    transition: 0.4s;
+    /* transición, 0.4s: suaviza los cambios de propiedades con animación de 0.4 segundos */
+}
+
+.navLink:hover {
+    color: #fff;
+}
+
+/* Show menu */
+.show-menu {
+    top: 0;
+}
+
+/* Change background header */
+.scroll-header {
+    background: #000c32;
+}
+
+/* Active link */
+.active-link {
+position: relative;
+    /* posición, relativa: permite mover el elemento respecto a su posición original sin sacarlo del flujo */
+}
+
+.active-link::before {
+    content: "";
+    /* contenido, vacío: genera un elemento antes del contenido real */
+    position: absolute;
+    /* posición, absoluta: posiciona el elemento respecto al primer contenedor relativo */
+    bottom: -0.75rem;
+    /* abajo, -0.75rem: coloca el elemento 0.75rem por debajo del contenedor */
+    left: 45%;
+    /* izquierda, 45%: lo posiciona al 45% del ancho del contenedor */
+    width: 5px;
+    /* ancho, 5px: define el ancho del elemento */
+    height: 5px;
+    /* alto, 5px: define la altura del elemento */
+    background-color: #fff;
+    /* color de fondo, blanco: pinta el elemento de color blanco */
+    border-radius: 50%;
+    /* radio del borde, 50%: hace que el elemento sea circular */
+}
+
+/*HOME*/
+.homecont {
+row-gap: 1rem;
+    /* espacio entre filas, 1rem: crea separación vertical uniforme de 1rem entre elementos */
+}
+
+.homegroup {
+    display: grid;
+    /* mostrar como cuadrícula: organiza los elementos en filas y columnas */
+    position: relative;
+    /* posición relativa: permite mover elementos hijos respecto a este contenedor */
+    padding-top: 2rem;
+    /* relleno superior, 2rem: agrega espacio interno arriba del contenedor */
+}
+.homeimg {
+    height: 250px;
+    width: 100%;
+    justify-self: center;
+        /* justificar a sí mismo, centrar: centra el elemento horizontalmente dentro de su contenedor o celda */
+}
+
+.hometitle {
+    font-size: 4rem;/*tamaño de fuente*/
+    font-weight: 900;/*grosor de fuente*/
+    line-height: 109%;/* altura de línea, 109%: ajusta la separación vertical entre líneas de texto al 109% del tamaño de la fuente */
+    margin-bottom: 1rem;/* margen inferior, 1rem: agrega espacio debajo del elemento */
+}
+
+.homedes {
+    margin-bottom: 1rem;/*margen inferior*/
+}
+
+.homebut {
+    display: flex;/* flexible: convierte el contenedor en flexible para organizar hijos */
+}
+
+.homebut a {
+    margin-left: 10px;/*margen izquierdo*/
+}
+
+.swiper-pagination {
+    position: initial;/*posición inicial: usa la posición por defecto según el flujo normal del documento */
+    margin-top: 1rem;/*margen superior, 1rem: agrega espacio arriba del elemento */
+}
+
+.swiper-pagination-bullet {
+    width: 5px;
+    height: 5px;
+    background-color: #fff;
+    opacity: 1;
+}
+
+.swiper-pagination-horizontal .swiper-pagination-bullets .swiper-pagination-bullet {
+    margin: 0 0.5rem;
+}
+
+.swiper-pagination-bullet-active {
+    width: 1.5rem;
+    height: 5px;
+    border-radius: 0.5rem;
+}
+
+/*BUTTONS*/
+.button {
+    display: inline-block;/*mostrar elementos en linea de bloque*/
+    background-color: #3678ff;
+    color: #fff;
+    padding: 1rem 1.75rem;
+    border-radius: .5rem;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.button:hover {
+    background-color: #0557fc;
+}
+
+
+.buttonicon {
+    font-size: 1.25rem;
+}
+
+
+/*CATEGORIA*/
+.categorycontainer {
+    grid-template-columns: repeat(2, 1fr);/*repetir dos columnas iguales*/
+    gap: 1rem 2rem;/*1 espacio vertical entre lineas, 2 espacio horizontal entre columnas*/
+}
+
+.categorydata {
+    text-align: center;/*alinear texto al centro*/
+}
+
+.categoryimg {
+    width: 120px;
+    margin-bottom: .75rem;/*margen inferior*/
+    transition: 3s;
+}
+
+.categorytitle {
+    margin-bottom: .25rem;
+}
+
+
+.categorydata:hover .categoryimg {
+    transform: translateY(-.5rem);/* Mueve el elemento medio rem hacia arriba */
+}
+
+
+/*ABOUT*/
+.aboutcontainer {
+    row-gap: 2rem;/* Espacio de 2rem entre filas */
+}
+
+.aboutdata {
+    text-align: center;
+}
+
+.aboutdescription {
+    margin-bottom: 2rem;
+}
+
+.aboutimg {
+    width: 200px;
+    justify-self: center;/* Centra el elemento horizontalmente dentro de su celda */
+}
+
+/*PRODUCT*/
+
+.productcontainer {
+    grid-template-columns: repeat(2, 1fr);/*repite dos columnas con el mismo espacio*/
+    gap: 1.5rem;/* Espacio de 1.5rem entre filas y columnas de la cuadrícula o flexbox */
+    padding-top: 1rem;padding-top: 1rem;
+        /* Relleno superior de 1rem */
+
+
+}
+
+.productcontent {
+    position: relative;/* Posición relativa */
+    background: #000c32;/* Fondo #000c32 */
+    border-radius: 1rem;/* Bordes redondeados 1rem */
+    padding: 1.5rem 0 1rem 0; /* Relleno (arriba, derecha, abajo, izquierda)*/
+    text-align: center; /* Texto centrado */
+    overflow: hidden;/* Contenido oculto si se desborda */
+       
+}
+
+.productimg {
+    width: 90px;
+    transition: .3s;
+}
+
+.productsubtitle,
+.productprice {
+    display: block;/* Mostrar como bloque */
+}
+
+.productsubtitle {
+    font-size: .75rem;
+    margin-bottom: .5rem;
+}
+
+.producttitle,
+.productprice {
+    color: #fff;
+    font-weight: 500;
+    font-size: .938rem;
+}
+
+
+.productbutton {
+    display: inline-flex;
+    padding: .5rem;
+    border-radius: .25rem .25rem .75rem .25rem;
+    position: absolute;
+    right: -3rem;
+    bottom: 0; /* Inferior a 0 (posicionar al fondo) */
+}
+
+.producticon {
+    font-size: 1.25rem;
+    color: #fff;
+}
+
+.productcontent:hover .productimg {
+    transform: translateY(-.5rem);
+}
+
+.productcontent:hover .productbutton {
+    right: 0;
+}
+
+
+/*DESCUENTO*/
+.discountcontainer {
+    background: #000c32;
+    border-radius: 1rem;
+    padding: 2.5rem 0 1.5rem;
+    row-gap: .75rem;/* Espacio entre filas = 0.75rem (Separación vertical) */
+}
+
+.discountdata {
+    text-align: center;
+
+}
+
+.discounttitle {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.discountimg {
+    width: 200px;
+    justify-self: center;/* Alinear elemento al centro horizontalmente (Justificar a sí mismo) */
+}
+
+/*NEW*/
+.newcontainer {
+    padding-top: 1rem;/* Relleno superior = 1rem (Espacio interior arriba) */
+}
+
+.newimg {
+    width: 120px;
+    margin-bottom: .5rem;/* Margen inferior = 0.5rem (Espacio fuera del elemento abajo) */  
+    transition: .3s;
+}
+
+.newcontent {
+    position: relative;
+    background: #000c32;
+    width: 242px;
+    padding: 2rem 0 1.5rem 0;
+    border-radius: .75rem;
+    text-align: center;
+    overflow: hidden;overflow: hidden;/* Contenido oculto si se desborda (Desbordamiento oculto) */
+}
+
+.newtag {
+    position: absolute;
+    top: 8%;
+    left: 8%;
+    background-color: #3678ff;
+    color: #fff;
+    font-size: .813rem;
+    padding: .25rem .5rem;
+    border-radius: .25rem;
+}
+
+.newtitle {
+    font-size: .938rem;
+    font-weight: 500;
+}
+
+.newsubtitle {
+    display: block;/*mostrar en bloque*/
+    font-size: .813rem;
+    margin-bottom: .5rem;
+}
+
+.newprices {
+    display: inline-flex;/*mostrar en linea flexible*/
+    align-items: center;/*alinear elementos al centro*/
+    margin-bottom: .5rem;
+}
+
+.newprice {
+    font-weight: 500;
+    color: #fff;
+}
+
+.newdiscount {
+    color: #3678ff;
+    font-size: .75rem;
+    text-decoration: line-through;text-decoration: line-through;/* Texto con línea tachada (decoración del texto) */
+    font-weight: 500;
+}
+
+.newbutton {
+    display: inline-flex;/*mostrar en linea flexible*/
+    padding: .5rem;
+    border-radius: .25rem .25rem .75rem .25rem;
+    position: absolute;
+    bottom: 0;
+    right: -3rem;
+}
+
+.newicon {
+    font-size: 1.25rem;
+}
+
+.newcontent:hover .newimg {
+    transform: translateY(-.5rem);
+}
+
+.newcontent:hover .newbutton {
+    right: 0;
+}
+
+
+/*NOTICIAS*/
+.newsld {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.newslf {
+    background: #3678ff;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;justify-content: space-between;/* Distribuir elementos con espacio entre ellos (Justificar contenido horizontalmente) */
+    border-radius: .75rem;
+}
+
+
+.newslin {
+    width: 70%;
+    padding: 0 .5rem;
+    background: none;
+    color: #fff;
+}
+
+.button2 {
+    display: inline-block;/* Mostrar en línea pero con comportamiento de bloque (display) */
+    background: #0557fc;
+    color: #fff;
+    padding: 1rem 1.75rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.newslin::placeholder {
+    color: #fff;
+}
+
+/*FOOTER*/
+
+.footer {
+    position: relative;/* Posición relativa (posicionar respecto a su posición normal) */
+    overflow: hidden;/* Contenido oculto si se desborda (Desbordamiento oculto) */
+}
+
+.footercontainer {
+    row-gap: 2rem;/* Espacio entre filas = 2rem (Separación vertical) */
+}
+
+.footerL {
+    display: flex;
+    align-items: center;
+    column-gap: .5rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+.footerL-img {
+    width: 20px;
+}
+
+.footerdescription {
+    margin-bottom: 2.5rem;
+}
+
+.footersocial {
+    display: flex;
+    column-gap: .75rem;
+}
+
+.footersocial-link {
+    display: inline-flex;
+    background: #000c32;
+    padding: .25rem;
+    border-radius: .25rem;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.footersocial-link:hover {
+    background: #0557fc;
+}
+
+.footertitle {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.footerlinks {
+    display: grid;
+    row-gap: .35rem;
+}
+
+.footerlink {
+    font-size: .813rem;
+    color: #fff;
+    transition: .3s;
+}
+
+.footerlink:hover {
+    color: #fff;
+}
+
+.footercopy {
+    display: block;
+    text-align: center;
+    font-size: .75rem;
+    margin-top: 4.5rem;
+}
+
+/*scroll up */
+.scrollup {
+    position: fixed;/* Posición fija (el elemento se mantiene en la pantalla al hacer scroll) */
+    background: #000C32;
+    right: 1rem;
+    bottom: -20%;
+    display: inline-flex;/*mostrar en linea flexible*/
+    padding: .3rem;
+    border-radius: .25rem;
+    z-index: 10;/* Índice z = 10 (Orden de apilamiento, controla qué elemento queda arriba) */
+    opacity: .8;
+    transition: .4s;
+}
+
+.scrollupicon {
+    font-size: 1.25rem;
+    color: #fff;
+}
+
+.scrollup:hover {
+    background: #000C32;
+    opacity: 1;
+}
+
+/* Show Scroll Up*/
+.show-scroll {
+    bottom: 3rem;
+}
+
+/*scroll bar*/
+::-webkit-scrollbar {
+    width: 0.6rem;
+    background: #413e3e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #272525;
+    border-radius: .5rem;
+}
+
+/*RESPONSIVE */
+
+
+@media (max-width: 320px) {
+    .container {
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    .homeimg {
+        height: 200px;
+    }
+
+    .homebut {
+        flex-direction: column;
+        width: max-content;
+        row-gap: 1rem;
+    }
+
+    .categorycontainer,
+    .productcontainer {
+        grid-template-columns: .8fr;
+        justify-content: center;
+    }
+
+}
+
+
+@media (min-width: 576px) {
+    .aboutcontainer {
+        grid-template-columns: .8fr;
+        justify-content: center;
+    }
+
+    .newslc {
+        display: grid;
+        grid-template-columns: .7fr;
+        justify-content: center;
+    }
+
+    .newsld {
+        padding: 0 3rem;
+    }
+
+}
+
+@media (min-width: 767px) {
+    body {
+        margin: 0;
+    }
+
+    .section {
+        padding: 7rem 0 2rem;
+    }
+
+    .nav {
+        height: calc(3.5rem + 1.5rem);
+    }
+
+    .navclose,
+    .navToggle {
+        display: none;
+    }
+
+    .navList {
+        flex-direction: row;
+        column-gap: 3rem;
+    }
+
+    .navLink {
+        text-transform: initial;
+        font-weight: initial;
+    }
+
+    .homecont {
+        padding: 8rem 0 2rem;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4rem;
+    }
+
+    .homeimg {
+        height: 300px;
+    }
+
+    .swiper-pagination {
+        margin-top: 2rem;
+    }
+
+    .categorycontainer {
+        grid-template-columns: repeat(3, 200px);
+        justify-content: center;
+    }
+
+    .aboutcontainer {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: center;
+    }
+
+    .abouttitle,
+    .aboutdata {
+        text-align: initial;
+
+    }
+
+    .aboutimg {
+        width: 250px;
+    }
+
+    .productcontainer {
+        grid-template-columns: repeat(3, 200px);
+        justify-content: center;
+        gap: 2rem;
+    }
+
+    .discountcontainer {
+        grid-template-columns: repeat(2, max-content);
+        justify-content: center;
+        align-items: center;
+        column-gap: 3rem;
+        padding: 3rem 0;
+        border-radius: 3rem;
+    }
+
+    .discountimg {
+        width: 350px;
+        order: -1;
+    }
+
+    .discountdata {
+        padding-right: 6rem;
+    }
+
+    .newslc {
+        grid-template-columns: .5fr;
+    }
+
+    .footercontainer {
+        grid-template-columns: repeat(4, 1fr);
+        justify-items: center;
+        column-gap: 1rem;
+    }
+
+
+}
+
+@media (min-width: 992px) {
+
+    .container {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .sectiontitle {
+        font-size: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .homecont {
+        padding-top: 9rem;
+        gap: 3rem;
+    }
+
+    .homegroup {
+        padding-top: 0;
+    }
+
+    .homeimg {
+        height: 400px;
+        transform: translateY(-3rem);
+    }
+
+    .homeindicator {
+        top: initial;
+        right: initial;
+        bottom: 15%;
+        left: 45%;
+    }
+
+    .homeindicator::after {
+        top: 0;
+        height: 75px;
+    }
+
+    .homedetails-img {
+        bottom: 0;
+        right: 58%;
+
+    }
+
+    .hometitle {
+        margin-bottom: 1.5rem;
+    }
+
+    .homedes {
+        margin-bottom: 2.5rem;
+        padding-right: 2rem;
+    }
+
+    .categorycontainer {
+        column-gap: 8rem;
+    }
+
+    .categoryimg {
+        width: 200px;
+    }
+
+    .aboutcontainer {
+        column-gap: 7rem;
+    }
+
+    .aboutimg {
+        width: 350px;
+    }
+
+    .aboutdescription {
+        padding-right: 2rem;
+    }
+
+    .productcontainer {
+        gap: 3.5rem;
+    }
+
+    .productcontent {
+        border-radius: 1.5rem;
+    }
+
+    .productimg {
+        width: 110px;
+
+    }
+
+    .producttitle {
+        font-size: 1rem;
+    }
+
+    .discountcontainer {
+        column-gap: 7rem;
+    }
+
+    .newcontent {
+        width: 310px;
+        border-radius: 1rem;
+        padding: 2rem 0;
+    }
+
+    .newimg {
+        width: 150px;
+    }
+
+    .newimg,
+    .newsubtitle {
+        margin-bottom: 1rem;
+    }
+
+    .newtitle {
+        font-size: 1rem;
+    }
+
+    .footercopy {
+        margin-top: 6rem;
+    }
+
+}
+
+@media (min-width: 1200px) {
+
+    .homeimg {
+        height: 420px;
+    }
+
+    .swiper-pagination {
+        margin-top: 2.5rem;
+    }
+
+
+
+}
